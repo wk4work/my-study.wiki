@@ -10,13 +10,13 @@ Node#apply(Task task): 提交一个新任务到 raft group，此方法是线程
 </html>子页面
 
 
-#参考资料
+# 参考资料
 [源码解析：启动流程](https://www.zhenchao.io/2020/06/01/sofa/sofa-jraft-node-startup/)
 
 [官方使用手册](https://www.sofastack.tech/projects/sofa-jraft/jraft-user-guide/)
 
-##关键知识点
-###状态机提交
+## 关键知识点
+### 状态机提交
 ```
 Node#apply(Task task): 提交一个新任务到 raft group，此方法是线程安全并且非阻塞，无论任务是否成功提交到 raft group，都会通过 task 关联的 closure done 通知到
 
@@ -33,12 +33,14 @@ StateMachine#onApply(Iterator iter): 最核心的方法，应用任务列表到�
 2. 过半确认指follower复制log，而不是回放log
 3. 回调后提交log，更改log状态
 
-###打快照
+### 打快照
+```
 // 通常情况下，每次 `onSnapshotSave` 被调用都应该阻塞状态机（同步调用）以保证用户可以捕获当前状态机的状态，如果想通过异步 snapshot 来提升性能，
 // 那么需要用户状态机支持快照读，并先同步读快照，再异步保存快照数据。
 void onSnapshotSave(SnapshotWriter writer, Closure done);
+```
 打快照是阻塞的，但是可以通过一些条件来实现异步
-线性一致性读
+### 线性一致性读
 定义：在 t1 的时间我们写入了一个值，那么在 t1 之后，我们的读一定能读到这个值，不可能读到 t1 之前的值。
 
 实现：将任何的读请求走一次 raft log，等这个 log 提交之后，在 apply 的时候从状态机里面读取值，我们就一定能够保证这个读取到的值是满足线性要求的。
