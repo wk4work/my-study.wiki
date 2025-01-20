@@ -1,19 +1,10 @@
-<html>
-<body>
-<!--StartFragment--><p><img class="editor-inline-macro" src="https://wiki.weex.tech/plugins/servlet/confluence/placeholder/macro?definition=e3RvYzpvdXRsaW5lPXRydWV9&amp;locale=zh_CN&amp;version=2" data-macro-name="toc" data-macro-id="071a0d67-29d4-45a0-978e-753b3198f89c" data-macro-parameters="outline=true" data-macro-schema-version="1" /></p><h1>子页面</h1><p><img class="editor-inline-macro" src="https://wiki.weex.tech/plugins/servlet/confluence/placeholder/macro?definition=e2NoaWxkcmVufQ&amp;locale=zh_CN&amp;version=2" data-macro-name="children" data-macro-id="98987e65-ee72-4ad2-b870-210c7e01d5bb" data-macro-schema-version="2" /></p><h1>参考资料</h1><p><a href="https://www.zhenchao.io/2020/06/01/sofa/sofa-jraft-node-startup/">源码解析：启动流程</a></p><p><a href="https://www.sofastack.tech/projects/sofa-jraft/jraft-user-guide/">官方使用手册</a></p><h1>关键知识点</h1><h2>状态机提交</h2>
-Node#apply(Task task): 提交一个新任务到 raft group，此方法是线程安全并且非阻塞，无论任务是否成功提交到 raft group，都会通过 task 关联的 closure done 通知到StateMachine#onApply(Iterator iter): 最核心的方法，应用任务列表到状态机，任务将按照提交顺序应用。请注意，当这个方法返回的时候，我们就认为这一批任务都已经成功应用到状态机上
---
-
-
-<ol><li>一致性读与提交一样走log</li><li>一致性读可以主从发起</li></ol><!--EndFragment-->
-</body>
-</html>子页面
+子页面
 
 参考资料
 
-[源码解析：启动流程](https://www.zhenchao.io/2020/06/01/sofa/sofa-jraft-node-startup/)
+源码解析：启动流程
 
-[官方使用手册](https://www.sofastack.tech/projects/sofa-jraft/jraft-user-guide/)
+官方使用手册
 
 关键知识点
 状态机提交
